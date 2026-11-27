@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공책 RPG — 연필골의 이레</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="hud">
+    <div class="when"><b id="h-day">1일째</b><span id="h-phase">아침</span><em id="h-area"></em></div>
+    <div id="pencil" title="오늘 하루"><div class="track"><i style="left:12%"></i><i style="left:40%"></i><i style="left:75%"></i></div><div id="pc"><i class="er"></i><i class="bd"></i><i class="tp"></i></div></div>
+    <div class="me"><span id="h-title">떠돌이</span>
+      <span class="hp"><small>체력</small><span class="bar"><i id="h-hp"></i></span><b id="h-hpn">20</b></span>
+      <span class="coin"><img id="pcoin" width="22" height="22" alt=""><b id="h-coin">0</b>닢</span></div>
+  </div>
+  <div id="view">
+    <canvas id="cv"></canvas>
+    <div id="tasks"></div>
+    <div id="tip"></div>
+    <div id="hint"></div>
+    <div id="toast"></div>
+    <div id="wins"></div>
+  </div>
+  <div id="title"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/world.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

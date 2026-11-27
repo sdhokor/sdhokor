@@ -167,7 +167,7 @@ const REGROW = { tree: 3, rock: 3, ore: 2, herb: 2, wheat: 2, moon: 99 };
 const MONS = {
   boar:  { n: '멧돼지', hp: 8,  atk: 3, aggro: 0, spd: 420 },
   wolf:  { n: '늑대',   hp: 10, atk: 4, aggro: 5, spd: 330 },
-  bat:   { n: '박쥐',   hp: 5,  atk: 2, aggro: 4, spd: 280 },
+  bat:   { n: '박쥐',   hp: 5,  atk: 2, aggro: 3, spd: 300 },
   wwolf: { n: '흰 늑대', hp: 26, atk: 6, aggro: 6, spd: 300 },
 };
 const PHASES = ['아침', '낮', '저녁', '밤'];
