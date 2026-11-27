@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공책 마을</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="frozen">
+  <header id="top"></header>
+  <main>
+    <section id="map-wrap">
+      <svg id="map" viewBox="0 0 820 555" role="img" aria-label="공책에 그린 마을 지도"></svg>
+      <p class="hint">장소나 사람을 누르면 그곳으로 갑니다.</p>
+    </section>
+    <aside id="panel">
+      <nav id="tabs">
+        <button data-tab="here">지금 여기</button>
+        <button data-tab="people">사람들</button>
+        <button data-tab="journal">일지</button>
+      </nav>
+      <div id="panel-body"></div>
+    </aside>
+  </main>
+  <div id="modal" hidden></div>
+
+  <!-- 순서가 중요합니다: 데이터 → 세계 → 행동 → 대화 → 일지 → 화면 -->
+  <script src="js/data.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
