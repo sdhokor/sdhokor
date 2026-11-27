@@ -31,6 +31,7 @@ function chooseTitle() {
   if (unpunishedArson) return { title: '들키지 않은 방화범', deed: '마을에 불을 지르고도 끝내 잡히지 않았다' };
   if (s.arson > 0) return { title: '불을 지른 자', deed: '마을에 불을 질렀다가 벌을 받았다' };
   if (owned.length) return { title: `${owned[0].name}의 새 주인`, deed: `잿더미가 된 ${josa(owned[0].name, '을/를')} 사들여 제 것으로 만들었다` };
+  if (s.kills >= 8) return { title: '숲의 사냥꾼', deed: `숲의 짐승을 ${s.kills}마리나 쓰러뜨렸다` };
   if (s.gifts >= 8) return { title: '인심 좋은 나그네', deed: '가진 것이 없으면서도 마을 사람들에게 늘 무언가를 나눠 주었다' };
   const best = Object.entries(sk).sort((a, b) => b[1] - a[1])[0];
   const T = {

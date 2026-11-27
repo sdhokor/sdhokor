@@ -39,14 +39,19 @@ function createWorld(playerName) {
     day: 1, slot: 'morning', over: false, ending: null, endingData: null,
     player: {
       id: 'player', name: playerName, money: CONFIG.START_MONEY, debt: CONFIG.DEBT,
-      tools: 0, location: 'homes', hunger: 0, convictions: 0, loans: [], knows: {},
-      skills: { mining: 0, hauling: 0, smithing: 0, trading: 0 },
-      stats: { arson: 0, theft: 0, lies: 0, gifts: 0, confessed: 0 },
+      location: 'homes', hunger: 0, convictions: 0, loans: [], knows: {},
+      skills: { mining: 0, hauling: 0, smithing: 0, trading: 0, hunting: 0 },
+      stats: { arson: 0, theft: 0, lies: 0, gifts: 0, confessed: 0, kills: 0 },
+      hp: 30, maxHp: 30,
+      inv: [{ id: 'pickaxe', n: 1 }, { id: 'bread', n: 2 }],
+      equip: { weapon: 'club', head: null, body: 'rags' },
+      map: PLAYER_BED.map, x: PLAYER_BED.x, y: PLAYER_BED.y, dir: 'left',
     },
     npcs: {}, buildings: {},
     minePile: { cheolsu: 4, deokbae: 2 },
     market: { demandLeft: 0, priceMult: 1 },
     crimes: [], log: [], story: [], today: null,
+    time: DAY_START, herbsTaken: {}, monsters: [],
     legends: loadLegends(),
   };
   for (const d of NPCS) {
@@ -68,9 +73,23 @@ function createWorld(playerName) {
   return w;
 }
 
+/* ---------- 시간: 하루는 06:00에 시작해 24:00에 끝난다 ---------- */
+const DAY_START = 6 * 60, DUSK = 18 * 60, NOON = 12 * 60, DAY_END = 24 * 60;
+function slotOf(t) { return t < NOON ? 'morning' : t < DUSK ? 'afternoon' : 'night'; }
+function clockText(t) {
+  const h = Math.floor(t / 60), m = t % 60;
+  const ap = h < 12 ? '오전' : '오후';
+  const hh = h % 12 === 0 ? 12 : h % 12;
+  return `${ap} ${hh}:${String(m).padStart(2, '0')}`;
+}
+
 function startDay() {
+  W.time = DAY_START;
   W.slot = 'morning';
   W.player.location = 'homes';
+  Object.assign(W.player, { map: PLAYER_BED.map, x: PLAYER_BED.x, y: PLAYER_BED.y, dir: 'left' });
+  W.herbsTaken = {};
+  spawnMonsters();
   W.market.demandLeft = CONFIG.MARKET_DEMAND + R.int(0, 1);
   const d = W.npcs.deokbae;
   W.today = {
@@ -631,4 +650,21 @@ function departures() {
       remember(`${n.jobName} ${josa(n.name, '이/가')} 살길을 찾아 마을을 떠났다.`);
     }
   }
+}
+
+/* ---------- 숲의 짐승들: 매일 아침 새로 나타난다 ---------- */
+const MONSTERS = {
+  wolf:     { name: '늑대',   hp: 10, atk: 3, def: 0, drops: [['pelt', 1]] },
+  boar:     { name: '멧돼지', hp: 16, atk: 5, def: 1, drops: [['meat', 2]], passive: true },
+  wolfking: { name: '늑대왕', hp: 40, atk: 8, def: 2, drops: [['fang', 1], ['pelt', 2]], rare: true },
+};
+function spawnMonsters() {
+  const list = ['wolf', 'wolf', 'wolf', 'boar', 'boar'];
+  if (R.chance(0.25)) list.push('wolfking');
+  const taken = new Set();
+  W.monsters = list.map(type => {
+    const p = findFree('forest', R.int(2, 17), R.int(5, 11), taken);
+    taken.add(p.x + ',' + p.y);
+    return { type, x: p.x, y: p.y, hp: MONSTERS[type].hp, cool: 2, angry: !MONSTERS[type].passive };
+  });
 }
